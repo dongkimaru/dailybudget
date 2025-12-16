@@ -1,0 +1,86 @@
+.main_layout {
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+}
+.category_title {
+    font-size: 3.5rem;
+    text-align: center;
+    margin: 40px 0;
+    font-weight: bold;
+}
+.col-white {
+    color: #ffffff;
+}
+.pd-1r {
+    padding: 1rem;
+}
+.pd-2r {
+    padding: 2rem;
+}
+.pd-3r {
+    padding: 3rem;
+}
+.day-cell {
+    min-height: 140px;
+    border: 1px solid #dee2e6;
+    padding: 8px;
+    position: relative;
+    cursor: pointer;
+}
+
+.day-number {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.today {
+    background-color: #e7f1ff;
+}
+
+.income {
+    color: #198754;
+    font-size: 0.9rem;
+}
+
+.expense {
+    color: #dc3545;
+    font-size: 0.9rem;
+}
+
+.empty {
+    background-color: #f8f9fa;
+    cursor: default;
+}
+
+.calendar-grid {
+    border-left: 1px solid #dee2e6;
+    border-top: 1px solid #dee2e6;
+}
+
+.calendar-cell {
+    min-height: 120px;
+    padding: 8px;
+    border-right: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+    position: relative;
+}
+
+.calendar-cell .date {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.calendar-cell .income {
+    color: #198754;
+    font-size: 0.8rem;
+}
+
+.calendar-cell .expense {
+    color: #dc3545;
+    font-size: 0.8rem;
+}
+
+.calendar-cell.empty {
+    background-color: #f8f9fa;
+}

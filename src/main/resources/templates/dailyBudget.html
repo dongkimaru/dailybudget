@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" layout:decorate="~{thymeleaf/layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>DailyBudget</title>
+</head>
+<body>
+<th:block layout:fragment="content">
+  <div id="calendar"></div>
+
+  <div class="modal fade" id="budgetModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <form th:action="@{/cog/create}" method="post">
+
+          <div class="modal-header">
+            <h5 class="modal-title">가계부 입력</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+
+            <div class="mb-2">
+              <label class="form-label">구분</label>
+              <select class="form-select" name="type" required>
+                <option value="">선택</option>
+                <option value="IN">수입</option>
+                <option value="OUT">지출</option>
+              </select>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">항목</label>
+              <div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="식비" required checked>
+                  <label class="form-check-label"><i class="fa fa-utensils"></i> 식비</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="교통비" required>
+                  <label class="form-check-label"><i class="fa fa-bus"></i> 교통비</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="공과금" required>
+                  <label class="form-check-label"><i class="fa fa-lightbulb"></i> 공과금</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="쇼핑" required>
+                  <label class="form-check-label"><i class="fa fa-shopping-cart"></i> 쇼핑</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="급여" required>
+                  <label class="form-check-label"><i class="fa fa-money-bill-wave"></i> 급여</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="기타" required>
+                  <label class="form-check-label"><i class="fa fa-ellipsis-h"></i> 기타</label>
+                </div>
+              </div>
+
+              <input type="text" class="form-control mt-2" name="category" id="create-category"
+                     placeholder="기타 항목의 세부 내용을 입력하세요." />
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">금액</label>
+              <input type="number" class="form-control" name="amount" min="1" required>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">비고</label>
+              <textarea class="form-control" name="memo"></textarea>
+            </div>
+            <input type="text" name="date" hidden/>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+            <button type="submit" class="btn btn-primary">저장</button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="editBudgetModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <form th:action="@{/}" method="post">
+
+          <input type="hidden" name="id" id="edit-cog-id" /> <div class="modal-header">
+          <h5 class="modal-title" id="editModalLabel">가계부 내역 수정/삭제</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+          <div class="modal-body">
+
+            <div class="mb-2">
+              <label class="form-label">구분</label>
+              <select class="form-select" name="type" required id="edit-type">
+                <option value="IN">수입</option>
+                <option value="OUT">지출</option>
+              </select>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">항목</label>
+              <div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="식비" required checked>
+                  <label class="form-check-label"><i class="fa fa-utensils"></i> 식비</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="교통비" required>
+                  <label class="form-check-label"><i class="fa fa-bus"></i> 교통비</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="공과금" required>
+                  <label class="form-check-label"><i class="fa fa-lightbulb"></i> 공과금</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="쇼핑" required>
+                  <label class="form-check-label"><i class="fa fa-shopping-cart"></i> 쇼핑</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="급여" required>
+                  <label class="form-check-label"><i class="fa fa-money-bill-wave"></i> 급여</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="category" value="기타" required>
+                  <label class="form-check-label"><i class="fa fa-ellipsis-h"></i> 기타</label>
+                </div>
+              </div>
+
+              <input type="text" class="form-control" name="category" id="edit-category">
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">금액</label>
+              <input type="number" class="form-control" name="amount" min="1" required id="edit-amount">
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">비고</label>
+              <textarea class="form-control" name="memo" id="edit-memo"></textarea>
+            </div>
+            <input type="text" name="date" hidden id="edit-date"/>
+
+
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+            <button type="button" class="btn btn-danger" id="deleteButton">삭제</button>
+            <button type="submit" class="btn btn-primary">수정</button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+</th:block>
+
+
+<th:block layout:fragment="script">
+  <script th:inline="javascript">
+
+    // JPA 데이터 추출
+    const cogListData = [[${cogs}]];
+    console.log(cogListData)
+
+    function transformToFullCalendarEvents(cogs) {
+      return cogs.map(cog => {
+        // enum 타입이 In 인경우 파란색, 아닌경우 붉은색
+        const color = cog.cogType === 'IN' ? '#3788d8' : '#e55953';
+        let startDateString;
+        try {
+          const dateObj = new Date(cog.date);
+          startDateString = dateObj.toISOString().substring(0, 10);
+        } catch (e) {
+          startDateString = cog.createDate.year + '-'
+                  + String(cog.createDate.monthValue).padStart(2, '0') + '-'
+                  + String(cog.createDate.dayOfMonth).padStart(2, '0');
+        }
+
+        return {
+          title: (cog.cogType === 'OUT' ? '[지출] ' : '[수입] ') + cog.category + ' (' + cog.amount.toLocaleString() + '원)',
+          start: startDateString,
+          backgroundColor: color,
+          borderColor: color,
+          extendedProps: {
+            id: cog.id,
+            type: cog.cogType,
+            category: cog.category,
+            amount: cog.amount,
+            memo: cog.memo
+          }
+        };
+      });
+    }
+
+    const initialEvents = transformToFullCalendarEvents(cogListData);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const calendarEl = document.getElementById('calendar');
+      const createModal = new bootstrap.Modal(document.getElementById('budgetModal'));
+      const editModalEl = document.getElementById('editBudgetModal');
+      const editModal = new bootstrap.Modal(editModalEl);
+      const deleteButton = document.getElementById('deleteButton');
+
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'ko',
+        events: initialEvents,
+        dateClick(info) {
+          const dateInput = document.querySelector('#budgetModal input[name="date"]');
+          dateInput.value = info.dateStr;
+
+          createModal.show();
+        },
+
+        // 이벤트 클릭 시 (상세 보기/수정/삭제)
+        eventClick: function(info) {
+          const eventData = info.event.extendedProps;
+          const form = editModalEl.querySelector('form');
+
+          document.getElementById('edit-cog-id').value = eventData.id;
+          document.getElementById('edit-type').value = eventData.type;
+          document.getElementById('edit-category').value = eventData.category;
+          document.getElementById('edit-amount').value = eventData.amount;
+          document.getElementById('edit-memo').value = eventData.memo;
+          document.getElementById('edit-date').value = info.event.startStr.substring(0, 10);
+
+          const radios = form.querySelectorAll('input[name="category"]');
+          const otherInput = document.getElementById('edit-category');
+          otherInput.value = '';
+          let isOther = true;
+
+          radios.forEach(radio => {
+            if (radio.value === eventData.category) {
+              radio.checked = true;
+              isOther = false;
+              otherInput.disabled = true;
+            } else {
+              radio.checked = false;
+              otherInput.disabled = true;
+            }
+          });
+
+          if (isOther) {
+            const otherRadio = Array.from(radios).find(r => r.value === '기타');
+            if (otherRadio) {
+              otherRadio.checked = true;
+              otherInput.value = eventData.category;
+            }
+          }
+
+          form.action = '/cog' + '/' + eventData.id + '/update';
+
+          deleteButton.onclick = function() {
+            if (confirm('정말로 이 내역을 삭제하시겠습니까?')) {
+              window.location.href = '/cog' + '/' + eventData.id + '/delete';
+            }
+          };
+
+          editModal.show();
+        }
+      });
+
+      calendar.render();
+    });
+
+  </script>
+</th:block>
+</body>
+</html>
